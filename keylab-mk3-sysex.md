@@ -375,10 +375,10 @@ The packets as actually sent **[code]**:
     item:    00 02 04 15 | 00 <text> 00 | 02 00 00 | 03 00 <index> 00
     cursor:  00 02 04 15 | 03 00 <index> 00
 
-with `28` instead of `14` in the title and `01 <icon id>` in every item, the
+with `28` instead of `14` in the title and `01 <icon id> 00` in every item, the
 item packet is:
 
-    item:    00 02 04 15 | 00 <text> 00 | 01 <icon id> | 02 00 00 | 03 00 <index> 00
+    item:    00 02 04 15 | 00 <text> 00 | 01 <icon id> 00 | 02 00 00 | 03 00 <index> 00
 
 Field 02 in the title packet is two bytes, **high byte first**: `02 <hi> <lo>
 00`. The same goes for the items' field 03. Everything is masked to 7 bits, so
@@ -391,7 +391,7 @@ lists longer than 127 items would need the high byte — never attempted.
 | Field | Content |
 |---|---|
 | `00` | text |
-| `01` | icon id, one byte. Shown in the icon panel for the line the cursor is on, and it changes as the cursor moves |
+| `01` | icon id, one byte, followed by `00` like the text fields. **[measured] 2 Dec 2026:** without the `00` the item is dropped. Shown in the icon panel for the line the cursor is on, and it changes as the cursor moves |
 | `02` | two bytes. The **first** byte is the text colour: `00` white, anything else blue. The second byte has no visible effect |
 | `03` | two bytes, the line index. Analog Lab sends `00 00` in its icon list, and `00 00` or the index in its one-column list; either is fine here |
 
